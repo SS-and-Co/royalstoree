@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal - Premium Groceries</title>
+    <!-- Combined CSS -->
+    <style>
+        /* style.css */
+        :root {
+            --primary-blue: #0A192F;
+            --secondary-blue: #172A45;
+            --accent-blue: #3A7BD5;
+            --text-white: #E6F1FF;
+            --pure-white: #FFFFFF;
+            --glass-bg: rgba(10, 25, 47, 0.85);
+            --glass-border: rgba(58, 123, 213, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--primary-blue);
+            color: var(--text-white);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Utilities */
+        .hidden {
+            display: none !important;
+        }
+
+        .error-msg {
+            color: #ff4d4d;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+
+        /* Overlay & Auth */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .auth-box {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 3rem;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.5s ease;
+        }
+
+        .auth-box h2 {
+            color: var(--pure-white);
+            margin-bottom: 0.5rem;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .auth-box p {
+            color: #8892B0;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .auth-box input {
+            width: 100%;
+            padding: 12px 16px;
+            margin-bottom: 1rem;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-white);
+            border-radius: 8px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .auth-box input:focus {
+            border-color: var(--accent-blue);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .captcha-container {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border: 1px solid var(--glass-border);
+        }
+
+        .captcha-container p {
+            margin-bottom: 10px;
+            color: var(--pure-white);
+            font-weight: 600;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(90deg, #172A45, var(--accent-blue));
+            color: var(--pure-white);
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(58, 123, 213, 0.4);
+        }
+
+        .btn-link {
+            background: none;
+            border: none;
+            color: var(--accent-blue);
+            margin-top: 10px;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        /* Nav */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background: var(--glass-bg);
+            border-bottom: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--pure-white);
+            letter-spacing: 1px;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 5px 15px;
+            width: 40%;
+        }
+
+        .search-bar input {
+            background: none;
+            border: none;
+            color: white;
+            width: 100%;
+            padding: 8px;
+            outline: none;
+        }
+
+        .search-bar button {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+
+        .nav-links a {
+            color: var(--text-white);
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-blue);
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+            position: relative;
+            border-bottom: 1px solid var(--glass-border);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, #FFFFFF, var(--accent-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #E6F1FF;
+            text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.8);
+        }
+
+        /* Products Section */
+        .products-section {
+            padding: 40px 5%;
+        }
+
+        .products-section h2 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: var(--pure-white);
+            border-left: 4px solid var(--accent-blue);
+            padding-left: 10px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: rgba(23, 42, 69, 0.7);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            transition: 0.3s;
+            backdrop-filter: blur(5px);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            border-color: var(--accent-blue);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .product-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--pure-white);
+        }
+
+        .product-card .price {
+            color: var(--accent-blue);
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        /* Modals */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 200;
+        }
+
+        .modal-content {
+            background: var(--primary-blue);
+            border: 1px solid var(--glass-border);
+            padding: 30px;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #8892B0;
+        }
+
+        .close-btn:hover {
+            color: white;
+        }
+
+        /* Admin */
+        .admin-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .admin-card input[type="text"],
+        .admin-card input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid #333;
+            color: white;
+            border-radius: 4px;
+        }
+
+        .admin-card input[type="file"] {
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .admin-table th,
+        .admin-table td {
+            padding: 10px;
+            border-bottom: 1px solid #333;
+            text-align: left;
+        }
+
+        /* Cart & Checkout */
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #333;
+            padding: 15px 0;
+        }
+
+        .cart-total {
+            margin-top: 20px;
+            text-align: right;
+            font-size: 1.5rem;
+            color: var(--accent-blue);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #8892B0;
+        }
+
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid #333;
+            color: white;
+            border-radius: 8px;
+        }
+
+        .form-group textarea {
+            height: 80px;
+            resize: none;
+        }
+
+        /* AI Chat */
+        .ai-chat {
+            position: fixed;
+            bottom: 80px;
+            right: 30px;
+            width: 350px;
+            background: var(--glass-bg);
+            border: 1px solid var(--accent-blue);
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+        }
+
+        .chat-header {
+            background: var(--accent-blue);
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+        }
+
+        .chat-body {
+            padding: 15px;
+            height: 300px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .msg {
+            padding: 10px 15px;
+            border-radius: 20px;
+            max-width: 80%;
+            font-size: 0.9rem;
+        }
+
+        .msg.bot {
+            background: rgba(255, 255, 255, 0.1);
+            align-self: flex-start;
+            border-bottom-left-radius: 0;
+        }
+
+        .msg.user {
+            background: var(--accent-blue);
+            align-self: flex-end;
+            border-bottom-right-radius: 0;
+        }
+
+        .chat-input {
+            display: flex;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.3);
+            border-top: 1px solid #333;
+        }
+
+        .chat-input input {
+            flex: 1;
+            background: none;
+            border: none;
+            color: white;
+            padding: 5px 10px;
+            outline: none;
+        }
+
+        .chat-input button {
+            background: none;
+            border: none;
+            color: var(--accent-blue);
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 0 10px;
+        }
+
+        .chat-toggle-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--accent-blue);
+            color: white;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(58, 123, 213, 0.4);
+            z-index: 1000;
+            transition: 0.3s;
+        }
+
+        .chat-toggle-btn:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .search-bar {
+                width: 100%;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .ai-chat {
+                width: 90%;
+                right: 5%;
+                bottom: 90px;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- App Container -->
+    <div id="app" class="hidden">
+        <nav class="navbar">
+            <div class="logo">Royal</div>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search groceries...">
+                <button onclick="handleSearch()"><i class="fas fa-search"></i></button>
+            </div>
+            <div class="nav-links">
+                <a href="#" id="adminLink" class="hidden" onclick="showAdminPanel()">Admin</a>
+                <a href="#" onclick="showCart()">
+                    <i class="fas fa-shopping-cart"></i> Cart <span id="cartCount">0</span>
+                </a>
+                <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </nav>
+
+        <main>
+            <!-- Hero Section / Offer Banner -->
+            <section class="hero" id="heroSection">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <h1 id="heroBannerText">Enjoyshopping with ROYAL</h1>
+                </div>
+            </section>
+
+            <!-- Recommender Section -->
+            <section class="products-section" id="recommendationsSection" class="hidden">
+                <h2>Recommended For You</h2>
+                <div class="products-grid" id="recommendedGrid"></div>
+            </section>
+
+            <!-- All Products Section -->
+            <section class="products-section">
+                <h2>Our Selection</h2>
+                <div class="products-grid" id="productsGrid"></div>
+                <div id="noProductMsg" class="hidden error-msg">Not available, sorry for inconvenience.</div>
+            </section>
+        </main>
+
+        <!-- Admin Panel Modal -->
+        <div id="adminModal" class="modal hidden">
+            <div class="modal-content admin-content">
+                <span class="close-btn" onclick="closeAdmin()">&times;</span>
+                <h2>Admin Dashboard</h2>
+
+                <div class="admin-grid">
+                    <div class="admin-card">
+                        <h3>Offer / Discount Banner</h3>
+                        <p style="font-size: 0.9rem; margin-bottom: 10px; color: #8892B0;">Upload a promotional image
+                            (recommended size: 1920x400) or clear it to show default text.</p>
+                        <input type="file" id="adminBannerFile" accept="image/*">
+                        <button class="btn" onclick="updateBannerImage()">Upload Image Banner</button>
+                        <div style="margin: 10px 0; text-align: center;">OR</div>
+                        <button class="btn" style="background:var(--secondary-blue)" onclick="clearBanner()">Clear Offer
+                            (Show Default Text)</button>
+                    </div>
+
+                    <div class="admin-card">
+                        <h3>Add/Edit Product</h3>
+                        <input type="text" id="adminProdName" placeholder="Product Name">
+                        <input type="number" id="adminProdPrice" placeholder="Price (₹)">
+                        <input type="text" id="adminProdImg" placeholder="Image URL (optional)">
+                        <button class="btn" onclick="saveProduct()">Save Product</button>
+                    </div>
+                </div>
+
+                <h3>Available Products</h3>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Price</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminProductsList"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Cart Modal -->
+        <div id="cartModal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close-btn" onclick="closeCart()">&times;</span>
+                <h2>Your Cart</h2>
+                <div id="cartItems"></div>
+                <div class="cart-total">
+                    <h3>Sub Total: <span id="cartTotalAmt">₹0</span></h3>
+                </div>
+                <button class="btn checkout-btn" onclick="showCheckout()">Proceed to Checkout</button>
+            </div>
+        </div>
+
+        <!-- Checkout Modal -->
+        <div id="checkoutModal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close-btn" onclick="closeCheckout()">&times;</span>
+                <h2>Checkout</h2>
+                <div class="form-group">
+                    <label>Delivery Method:</label>
+                    <select id="deliveryMethod" onchange="toggleAddressField()">
+                        <option value="home">Home Delivery</option>
+                        <option value="shop">Collect from Shop</option>
+                    </select>
+                </div>
+                <div class="form-group" id="addressGroup">
+                    <label>Delivery Address:</label>
+                    <textarea id="deliveryAddress" placeholder="Enter full address..."></textarea>
+                    <small>We'll estimate delivery cost based on distance.</small>
+                </div>
+                <div class="checkout-summary" id="checkoutSummary"></div>
+                <button class="btn" onclick="finalizeOrder()">Place Order</button>
+            </div>
+        </div>
+
+        <!-- AI Assistant Chat -->
+        <div id="aiChat" class="ai-chat hidden">
+            <div class="chat-header">
+                <h3>Royal AI Assistant</h3>
+                <button onclick="toggleChat()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="chat-body" id="chatBody">
+                <div class="msg bot">Hello! I am your Royal assistant. How can I help you today?</div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="chatInputMsg" placeholder="Ask something..." onkeypress="handleChatEnter(event)">
+                <button onclick="sendChatMessage()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+        <button id="aiChatBtn" class="chat-toggle-btn" onclick="toggleChat()">
+            <i class="fas fa-robot"></i>
+        </button>
+
+    </div>
+
+    <!-- Auth Overlay -->
+    <div id="authOverlay" class="overlay">
+        <div class="auth-box">
+            <h2 id="authTitle">Welcome to Royal</h2>
+            <p id="authSubtitle">Please enter your email or phone to continue.</p>
+
+            <div id="loginForm">
+                <input type="text" id="authInput" placeholder="Email or Phone Number">
+
+                <!-- Captcha Container (for new users) -->
+                <div id="captchaSection" class="captcha-container hidden">
+                    <p id="captchaQuestion">Solve puzzle to verify you are human:</p>
+                    <input type="number" id="captchaInput" placeholder="Enter answer here">
+                </div>
+
+                <button id="authBtn" class="btn" onclick="handleAuthFirstStep()">Continue</button>
+            </div>
+
+            <div id="otpForm" class="hidden">
+                <p>An OTP has been sent via SMS/Email. It expires in <span id="otpTimer">10:00</span>.</p>
+                <input type="text" id="otpInput" placeholder="Enter 6-digit OTP" maxlength="6">
+                <button id="verifyOtpBtn" class="btn" onclick="verifyOtp()">Verify OTP</button>
+                <button class="btn-link" onclick="backToAuth()">Change Email/Phone</button>
+            </div>
+
+            <p id="authErrorMsg" class="error-msg"></p>
+        </div>
+    </div>
+
+    <!-- Script Logic -->
+    <script>
+        const DB_KEYS = {
+            USERS: 'royal_users_v2',
+            PRODUCTS: 'royal_products_v2',
+            CURRENT_USER: 'royal_current_user_v2',
+            BANNER: 'royal_banner_v2'
+        };
+
+        const DEFAULT_PRODUCTS = [
+            { id: '1', name: 'Fresh Apples', price: 120, image: 'https://images.unsplash.com/photo-1560806887-1e4cd0b6caa6?w=400' },
+            { id: '2', name: 'Organic Bananas', price: 60, image: 'https://images.unsplash.com/photo-1571501679680-de32f1e7aad4?w=400' },
+            { id: '3', name: 'Almond Milk', price: 250, image: 'https://images.unsplash.com/photo-1563636619-e9143da7973b?w=400' },
+            { id: '4', name: 'Whole Wheat Bread', price: 40, image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400' },
+            { id: '5', name: 'Farm Eggs', price: 80, image: 'https://images.unsplash.com/photo-1506976785307-8732e854ad03?w=400' }
+        ];
+
+        class Database {
+            constructor() {
+                if (!localStorage.getItem(DB_KEYS.PRODUCTS)) localStorage.setItem(DB_KEYS.PRODUCTS, JSON.stringify(DEFAULT_PRODUCTS));
+                if (!localStorage.getItem(DB_KEYS.USERS)) localStorage.setItem(DB_KEYS.USERS, JSON.stringify({}));
+                if (!localStorage.getItem(DB_KEYS.BANNER)) this.setBanner({ type: 'text', data: 'Enjoyshopping with ROYAL' });
+            }
+
+            getUsers() { return JSON.parse(localStorage.getItem(DB_KEYS.USERS)); }
+            saveUsers(users) { localStorage.setItem(DB_KEYS.USERS, JSON.stringify(users)); }
+
+            getUser(identifier) { return this.getUsers()[identifier]; }
+            createUser(identifier) {
+                let users = this.getUsers();
+                users[identifier] = { identifier, searches: [], joined: Date.now() };
+                this.saveUsers(users);
+                return users[identifier];
+            }
+
+            getProducts() { return JSON.parse(localStorage.getItem(DB_KEYS.PRODUCTS)); }
+            saveProducts(products) { localStorage.setItem(DB_KEYS.PRODUCTS, JSON.stringify(products)); }
+
+            addProduct(name, price, image) {
+                let products = this.getProducts();
+                products.push({ id: Date.now().toString(), name, price: Number(price), image: image || 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=400' });
+                this.saveProducts(products);
+            }
+            deleteProduct(id) {
+                let products = this.getProducts().filter(p => p.id !== id);
+                this.saveProducts(products);
+            }
+
+            getCurrentUser() {
+                const u = localStorage.getItem(DB_KEYS.CURRENT_USER);
+                return u ? JSON.parse(u) : null;
+            }
+            setCurrentUser(user) { localStorage.setItem(DB_KEYS.CURRENT_USER, JSON.stringify(user)); }
+            clearCurrentUser() { localStorage.removeItem(DB_KEYS.CURRENT_USER); }
+
+            saveSearch(identifier, query) {
+                let users = this.getUsers();
+                if (users[identifier]) {
+                    if (!users[identifier].searches) users[identifier].searches = [];
+                    users[identifier].searches.push(query.toLowerCase());
+                    if (users[identifier].searches.length > 10) users[identifier].searches.shift();
+                    this.saveUsers(users);
+                }
+            }
+
+            getBanner() {
+                try { return JSON.parse(localStorage.getItem(DB_KEYS.BANNER)); }
+                catch (e) { return { type: 'text', data: 'Enjoyshopping with ROYAL' }; }
+            }
+            setBanner(dataObj) { localStorage.setItem(DB_KEYS.BANNER, JSON.stringify(dataObj)); }
+        }
+
+        const db = new Database();
+
+        let currentUser = null;
+        let cart = [];
+        let pendingAuthId = null;
+        let expectedOtp = null;
+        let otpTimeout = null;
+        let otpTimeLeft = 600;
+
+        let captchaResult = 0;
+        let requiresCaptcha = false;
+
+        document.addEventListener('DOMContentLoaded', initApp);
+
+        function initApp() {
+            currentUser = db.getCurrentUser();
+            if (!currentUser) {
+                document.getElementById('authOverlay').style.display = 'flex';
+                document.getElementById('app').classList.add('hidden');
+                resetAuthFlow();
+            } else {
+                document.getElementById('authOverlay').style.display = 'none';
+                document.getElementById('app').classList.remove('hidden');
+                renderApp();
+            }
+        }
+
+        /* == AUTH, CAPTCHA, & OTP == */
+        function resetAuthFlow() {
+            document.getElementById('loginForm').classList.remove('hidden');
+            document.getElementById('otpForm').classList.add('hidden');
+            document.getElementById('captchaSection').classList.add('hidden');
+            document.getElementById('authInput').value = '';
+            document.getElementById('captchaInput').value = '';
+            document.getElementById('authErrorMsg').textContent = '';
+            requiresCaptcha = false;
+        }
+
+        function generateCaptcha() {
+            const a = Math.floor(Math.random() * 10) + 1;
+            const b = Math.floor(Math.random() * 10) + 1;
+            captchaResult = a + b;
+            document.getElementById('captchaQuestion').textContent = `Solve this to confirm you're human: ${a} + ${b} = ?`;
+            document.getElementById('captchaInput').value = '';
+        }
+
+        function handleAuthFirstStep() {
+            const input = document.getElementById('authInput').value.trim();
+            const errorMsg = document.getElementById('authErrorMsg');
+            if (!input) { errorMsg.textContent = 'Please enter a valid email or phone number.'; return; }
+            errorMsg.textContent = '';
+
+            const isNew = !db.getUsers()[input];
+
+            if (isNew && !requiresCaptcha) {
+                // First time clicking continue as a new user: show captcha
+                requiresCaptcha = true;
+                document.getElementById('captchaSection').classList.remove('hidden');
+                generateCaptcha();
+                errorMsg.textContent = 'As a new user, please solve the captcha puzzle below to proceed.';
+                return;
+            }
+
+            if (requiresCaptcha) {
+                // Verify Captcha
+                const ans = parseInt(document.getElementById('captchaInput').value, 10);
+                if (ans !== captchaResult) {
+                    errorMsg.textContent = 'Incorrect captcha answer. Please try again.';
+                    generateCaptcha();
+                    return;
+                }
+            }
+
+            // Proceed to OTP format
+            proceedToOtp(input);
+        }
+
+        async function proceedToOtp(identifier) {
+            pendingAuthId = identifier;
+            expectedOtp = Math.floor(100000 + Math.random() * 900000).toString();
+
+            try {
+                // Call the local Python Backend to deliver the OTP via real Twilio or SMTP
+                console.log(`Routing OTP ${expectedOtp} to Python Backend...`);
+                let response = await fetch('http://127.0.0.1:8000/send-otp', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ identifier: identifier, otp: expectedOtp })
+                });
+
+                let result = await response.json();
+                if (result.status === 'error') {
+                    console.error("Backend Error:", result.message);
+                    alert("Failed to send OTP. Is your Python Backend correctly configured with API keys?");
+                } else {
+                    console.log("OTP successfully delegated to Python backend for delivery.");
+                }
+            } catch (err) {
+                console.error("Could not reach Python Backend. Is `python backend_server.py` running?", err);
+                alert("Could not reach the local backend server to send the actual OTP.");
+            }
+
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('otpForm').classList.remove('hidden');
+
+            const isNew = !db.getUsers()[identifier];
+            document.getElementById('authSubtitle').textContent = isNew ? 'Sign Up - Enter OTP' : 'Sign In - Enter OTP';
+            startOtpTimer();
+        }
+
+        function startOtpTimer() {
+            otpTimeLeft = 600;
+            const timerDisplay = document.getElementById('otpTimer');
+            if (otpTimeout) clearInterval(otpTimeout);
+            otpTimeout = setInterval(() => {
+                otpTimeLeft--;
+                let m = Math.floor(otpTimeLeft / 60);
+                let s = otpTimeLeft % 60;
+                timerDisplay.textContent = `${m}:${s < 10 ? '0' : ''}${s}`;
+                if (otpTimeLeft <= 0) {
+                    clearInterval(otpTimeout);
+                    expectedOtp = null;
+                    document.getElementById('authErrorMsg').textContent = 'OTP Expired. Please try again.';
+                    setTimeout(resetAuthFlow, 2000);
+                }
+            }, 1000);
+        }
+
+        function verifyOtp() {
+            const entered = document.getElementById('otpInput').value;
+            const errorMsg = document.getElementById('authErrorMsg');
+            if (!entered || entered !== expectedOtp) {
+                errorMsg.textContent = 'Invalid OTP.';
+                return;
+            }
+            clearInterval(otpTimeout);
+            errorMsg.textContent = '';
+
+            let userEntry = db.getUser(pendingAuthId);
+            if (!userEntry) userEntry = db.createUser(pendingAuthId);
+
+            db.setCurrentUser(userEntry);
+            initApp();
+        }
+
+        function backToAuth() {
+            clearInterval(otpTimeout);
+            resetAuthFlow();
+        }
+
+        function logout() {
+            db.clearCurrentUser();
+            cart = [];
+            updateCartCount();
+            initApp();
+        }
+
+        /* == RENDER MAIN Content == */
+        function renderApp() {
+            if (currentUser.identifier === 'siddharths1003@gmail.com') {
+                document.getElementById('adminLink').classList.remove('hidden');
+            } else {
+                document.getElementById('adminLink').classList.add('hidden');
+            }
+            renderBannerUI();
+            renderProducts();
+            renderRecommendations();
+        }
+
+        function renderBannerUI() {
+            const b = db.getBanner();
+            const heroSection = document.getElementById('heroSection');
+            const heroText = document.getElementById('heroBannerText');
+
+            if (b.type === 'image') {
+                heroSection.style.backgroundImage = `url(${b.data})`;
+                heroText.classList.add('hidden');
+            } else {
+                heroSection.style.backgroundImage = `linear-gradient(135deg, rgba(10, 25, 47, 0.9), rgba(0, 0, 0, 0.9)), url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=1920')`;
+                heroText.classList.remove('hidden');
+                heroText.textContent = b.data; // default text
+            }
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = '';
+            db.getProducts().forEach(p => {
+                grid.innerHTML += `
+                    <div class="product-card">
+                        <img src="${p.image}" alt="${p.name}">
+                        <h3>${p.name}</h3>
+                        <div class="price">₹${p.price}</div>
+                        <button class="btn" onclick="addToCart('${p.id}')">Add to Cart</button>
+                    </div>`;
+            });
+        }
+
+        function renderRecommendations() {
+            const sec = document.getElementById('recommendationsSection');
+            if (!currentUser.searches || currentUser.searches.length === 0) {
+                sec.classList.add('hidden');
+                return;
+            }
+            sec.classList.remove('hidden');
+            const products = db.getProducts();
+            const lastSearch = currentUser.searches[currentUser.searches.length - 1];
+            let recs = products.filter(p => p.name.toLowerCase().includes(lastSearch));
+            if (recs.length === 0) recs = products.slice(0, 2);
+
+            const recGrid = document.getElementById('recommendedGrid');
+            recGrid.innerHTML = '';
+            recs.forEach(p => {
+                recGrid.innerHTML += `
+                    <div class="product-card">
+                        <img src="${p.image}" alt="${p.name}">
+                        <h3>${p.name}</h3>
+                        <div class="price">₹${p.price}</div>
+                        <button class="btn" onclick="addToCart('${p.id}')">Add to Cart</button>
+                    </div>`;
+            });
+        }
+
+        function handleSearch() {
+            const q = document.getElementById('searchInput').value.trim().toLowerCase();
+            if (!q) return renderProducts();
+
+            db.saveSearch(currentUser.identifier, q);
+            // Refresh local user object
+            let usersRow = db.getUsers();
+            currentUser.searches = usersRow[currentUser.identifier].searches;
+
+            const filtered = db.getProducts().filter(p => p.name.toLowerCase().includes(q));
+            const grid = document.getElementById('productsGrid');
+            const noMsg = document.getElementById('noProductMsg');
+
+            grid.innerHTML = '';
+            if (filtered.length > 0) {
+                noMsg.classList.add('hidden');
+                filtered.forEach(p => {
+                    grid.innerHTML += `
+                        <div class="product-card">
+                            <img src="${p.image}" alt="${p.name}">
+                            <h3>${p.name}</h3>
+                            <div class="price">₹${p.price}</div>
+                            <button class="btn" onclick="addToCart('${p.id}')">Add to Cart</button>
+                        </div>`;
+                });
+            } else {
+                noMsg.classList.remove('hidden');
+            }
+        }
+
+        /* == ADMIN PANEL == */
+        function showAdminPanel() {
+            document.getElementById('adminModal').classList.remove('hidden');
+            renderAdminProducts();
+        }
+        function closeAdmin() { document.getElementById('adminModal').classList.add('hidden'); }
+
+        function updateBannerImage() {
+            const fileInput = document.getElementById('adminBannerFile');
+            if (!fileInput.files.length) return alert('Please select an image file first.');
+            const file = fileInput.files[0];
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                db.setBanner({ type: 'image', data: e.target.result });
+                renderBannerUI();
+                alert('Offer image banner updated successfully.');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearBanner() {
+            db.setBanner({ type: 'text', data: 'Enjoyshopping with ROYAL' });
+            renderBannerUI();
+            alert('Offer banner cleared. Showing default text.');
+        }
+
+        function saveProduct() {
+            const n = document.getElementById('adminProdName').value.trim();
+            const p = document.getElementById('adminProdPrice').value.trim();
+            const img = document.getElementById('adminProdImg').value.trim();
+            if (n && p) {
+                db.addProduct(n, p, img);
+                document.getElementById('adminProdName').value = '';
+                document.getElementById('adminProdPrice').value = '';
+                document.getElementById('adminProdImg').value = '';
+                renderAdminProducts();
+                renderProducts();
+            }
+        }
+
+        function renderAdminProducts() {
+            const tbody = document.getElementById('adminProductsList');
+            tbody.innerHTML = '';
+            db.getProducts().forEach(p => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${p.name}</td>
+                        <td>₹${p.price}</td>
+                        <td><button onclick="deleteProd('${p.id}')" style="color:red;background:none;border:none;cursor:pointer"><i class="fas fa-trash"></i></button></td>
+                    </tr>`;
+            });
+        }
+        function deleteProd(id) {
+            db.deleteProduct(id);
+            renderAdminProducts();
+            renderProducts();
+        }
+
+        /* == CART & CHECKOUT == */
+        function addToCart(id) {
+            const p = db.getProducts().find(p => p.id === id);
+            if (p) { cart.push(p); updateCartCount(); alert(`Added ${p.name} to cart.`); }
+        }
+        function updateCartCount() { document.getElementById('cartCount').textContent = cart.length; }
+
+        function showCart() {
+            const cartItemsDiv = document.getElementById('cartItems');
+            cartItemsDiv.innerHTML = '';
+            let total = 0;
+            cart.forEach((item, index) => {
+                total += item.price;
+                cartItemsDiv.innerHTML += `
+                    <div class="cart-item">
+                        <div style="flex:1"><strong>${item.name}</strong></div>
+                        <div style="width:100px; text-align:right;">₹${item.price} <i style="cursor:pointer;color:red;margin-left:10px" class="fas fa-trash" onclick="removeFromCart(${index})"></i></div>
+                    </div>`;
+            });
+            document.getElementById('cartTotalAmt').textContent = `₹${total}`;
+            document.getElementById('cartModal').classList.remove('hidden');
+        }
+        function removeFromCart(index) { cart.splice(index, 1); updateCartCount(); showCart(); }
+        function closeCart() { document.getElementById('cartModal').classList.add('hidden'); }
+
+        function showCheckout() {
+            if (cart.length === 0) return alert("Your cart is empty!");
+            closeCart();
+            document.getElementById('checkoutModal').classList.remove('hidden');
+            toggleAddressField();
+        }
+        function closeCheckout() { document.getElementById('checkoutModal').classList.add('hidden'); }
+        function toggleAddressField() {
+            const m = document.getElementById('deliveryMethod').value;
+            const addrGrp = document.getElementById('addressGroup');
+            m === 'home' ? addrGrp.classList.remove('hidden') : addrGrp.classList.add('hidden');
+        }
+
+        function finalizeOrder() {
+            const method = document.getElementById('deliveryMethod').value;
+            const itemTotal = cart.reduce((acc, curr) => acc + curr.price, 0);
+            let finalTotal = itemTotal;
+
+            if (method === 'home') {
+                const addr = document.getElementById('deliveryAddress').value.trim();
+                if (!addr) return alert('Please enter a valid address.');
+                const dist = Math.floor(Math.random() * 30);
+                if (dist <= 15) {
+                    alert(`Enjoy your free delivery! Distance is only ${dist}km.`);
+                } else {
+                    const extraKm = dist - 15;
+                    finalTotal += extraKm * 100;
+                    alert(`Delivery is ${dist}km away. Free delivery up to 15km. Extra ${extraKm}km incurs ₹${extraKm * 100}.`);
+                }
+                alert(`Order Placed Successfully! Total Billed: ₹${finalTotal}`);
+            } else {
+                const code = `${Math.floor(1000 + Math.random() * 9000)}${String.fromCharCode(65 + Math.floor(Math.random() * 26))}${String.fromCharCode(65 + Math.floor(Math.random() * 26))}`;
+                const tableData = cart.map(item => `| ${item.name} | ₹${item.price} |`).join('\n');
+                console.log(`MOCK EMAIL TO: siddharths1003@gmail.com\nNEW ORDER FOR PICKUP\nCode: ${code}\nUser: ${currentUser.identifier}\n| Name | Price |\n|------|-------|\n${tableData}\nTotal: ₹${itemTotal}`);
+                alert(`Order Reserved! Your unique collection code is ${code}. An email has been sent to the admin.`);
+            }
+            cart = []; updateCartCount(); closeCheckout();
+        }
+
+        /* == AI CHAT == */
+        function toggleChat() {
+            const c = document.getElementById('aiChat');
+            const b = document.getElementById('aiChatBtn');
+            if (c.classList.contains('hidden')) { c.classList.remove('hidden'); b.classList.add('hidden'); }
+            else { c.classList.add('hidden'); b.classList.remove('hidden'); }
+        }
+        function handleChatEnter(e) { if (e.key === 'Enter') sendChatMessage(); }
+
+        function sendChatMessage() {
+            const input = document.getElementById('chatInputMsg');
+            const txt = input.value.trim();
+            if (!txt) return;
+
+            const body = document.getElementById('chatBody');
+            body.innerHTML += `<div class="msg user">${txt}</div>`;
+            input.value = '';
+            body.scrollTop = body.scrollHeight;
+
+            setTimeout(() => {
+                let reply = "I'm your Royal assistant. How can I help you find groceries today?";
+                const low = txt.toLowerCase();
+                if (low.includes('hello') || low.includes('hi')) reply = "Hello! Looking for something fresh today? Ask me about our groceries or delivery.";
+                else if (low.includes('delivery')) reply = "We offer free delivery within 15km! Beyond that, it is ₹100 per km.";
+                else if (low.includes('cart') || low.includes('buy')) reply = "You can add items to your cart and click the cart icon on top to checkout!";
+                else if (low.includes('price')) reply = "Our prices are dynamic to ensure the best value. Check out our selection!";
+                else if (low.includes('admin') || low.includes('siddharth')) reply = "If you are the admin, please log in as siddharths1003@gmail.com to access the dashboard.";
+
+                body.innerHTML += `<div class="msg bot">${reply}</div>`;
+                body.scrollTop = body.scrollHeight;
+            }, 800);
+        }
+    </script>
+</body>
+
+</html>
